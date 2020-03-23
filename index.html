@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calibron 12</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+    }
+    body {
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: sans-serif;
+    }
+    svg {
+      background-color: #555;
+      width: 90vmin;
+      height: 90vmin;
+      margin: 5vmin;
+      box-shadow: 0 0 1vmin black inset, 0 0 0 1vmin #777, 0 0 5vmin black;
+      border-radius: 1vmin;
+    }
+    .controls {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: lightblue;
+      color: #333;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 0 10vmin rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 20px;
+    }
+    ul {
+      list-style-type: none;
+    }
+    li {
+      margin: 10px 5px;
+    }
+    span {
+      display: inline-block;
+      background-color: lightgrey;
+      border: 1px solid darkgrey;
+      border-radius: 2px;
+      padding: 2px 4px;
+      margin: 1px;
+    }
+    .keys {
+      display: flex;
+      width: 100px;
+      flex-wrap: wrap;
+    }
+    .key {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .nokey 
+    {
+      width: 20px;
+      background-color: transparent;
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <h1>Controls</h1>
+    <ul>
+      <li>
+        <p>move</p>
+        <div class="keys">
+          <span class="nokey"></span><span class="key">↑</span><span class="nokey"></span>
+          <span class="key">←</span><span class="key">↓</span><span class="key">→</span>
+        </div>
+      </li>
+      <li><p>rotate</p><span>space</span></li>
+      <li><p>next / prev</p><span>enter</span> / <span>shift</span></li>
+      <li><p>select</p>🐁</li>
+    </ul>
+  </div>
+  <svg viewBox="0 0 40 40" stroke="black" fill="darkred" fill-opacity="0.6" stroke-width="0.05">
+    <rect x="0" y="0" width="23" height="8" rx="0.5"   />
+    <rect x="20" y="0" width="23" height="7" rx="0.5"  />
+    <rect x="0" y="6" width="20" height="10" rx="0.5"  />
+    <rect x="20" y="5" width="20" height="5" rx="0.5"  />
+    <rect x="0" y="14" width="20" height="4" rx="0.5"  />
+    <rect x="20" y="8" width="15" height="13" rx="0.5"   />
+    <rect x="0" y="16" width="15" height="13" rx="0.5"   />
+    <rect x="20" y="19" width="15" height="10" rx="0.5"  />
+    <rect x="0" y="27" width="15" height="10" rx="0.5"   />
+    <rect x="20" y="27" width="12" height="10" rx="0.5"  />
+    <rect x="0" y="37" width="10" height="3" rx="0.5"  />
+    <rect x="20" y="35" width="7" height="5" rx="0.5"  />
+    <use xlink:href="#selected"  />
+  </svg>
+  <script>
+    const board = document.querySelector("svg").getAttribute("viewBox");
+      const boardWidth = board.split(" ")[2];
+      const boardHeight = board.split(" ")[3];
+      const rects = document.querySelectorAll("rect");
+      let selected;
+      let index = 0;
+      selectRect(rects[index]);
+
+      document.addEventListener("keydown", handleKeypress);
+      rects.forEach(r => r.addEventListener("click", () => selectRect(r)));
+
+      function selectRect(rect) {
+        rects.forEach(r => {
+          r.id = "";
+          r.style.fill = "";
+        });
+        selected = rect;
+        selected.id = "selected";
+        selected.style.fill = "lightblue";
+      }
+
+      function handleKeypress(e) {
+        e.preventDefault();
+        const x = Number(selected.getAttribute("x"));
+        const y = Number(selected.getAttribute("y"));
+        const width = Number(selected.getAttribute("width"));
+        const height = Number(selected.getAttribute("height"));
+        let newIndex;
+
+        switch (e.code) {
+          case "ArrowRight":
+            if (x + width < boardWidth) selected.setAttribute("x", x + 1);
+            break;
+          case "ArrowLeft":
+            if (x > 0) selected.setAttribute("x", x - 1);
+            break;
+          case "ArrowUp":
+            if (y > 0) selected.setAttribute("y", y - 1);
+            break;
+          case "ArrowDown":
+            if (y + height < boardHeight) selected.setAttribute("y", y + 1);
+            break;
+          case "Space":
+            // rotate
+            selected.setAttribute("width", height);
+            selected.setAttribute("height", width);
+            break;
+          case "Enter":
+            newIndex = index + 1;
+            if (newIndex >= rects.length) newIndex = 0;
+            index = newIndex;
+            selectRect(rects[index]);
+            break;
+          case "ShiftRight" || "ShiftLeft":
+            newIndex = index - 1;
+            if (newIndex < 0) newIndex = rects.length - 1;
+            index = newIndex;
+            selectRect(rects[index]);
+            break;
+        }
+      }
+  </script>
+</body>
+</html>
