@@ -1,6 +1,7 @@
 # Calibron 12 Puzzle
 
 Try to position all pieces so none overlap
+https://barro32.gitlab.io/calibron-12/
 
 ## Controls
 `←` `↑` `→` `↓` to move selected piece
@@ -12,3 +13,5 @@ Try to position all pieces so none overlap
 - mobile support
 - win state
 - rotate doesn't go outside bounds
+- drag and drop
+- 3 black pieces
