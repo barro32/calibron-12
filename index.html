@@ -7,36 +7,31 @@
   <link href="src/styles.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-  <div class="controls">
-    <h1>Controls</h1>
-    <ul>
-      <li>
-        <p>move</p>
-        <div class="keys">
-          <span class="nokey"></span><span class="key">↑</span><span class="nokey"></span>
-          <span class="key">←</span><span class="key">↓</span><span class="key">→</span>
-        </div>
-      </li>
-      <li><p>rotate</p><span>space</span></li>
-      <li><p>next / prev</p><span>enter</span> / <span>shift</span></li>
-      <li><p>select</p>🐁</li>
-    </ul>
-  </div>
   <svg viewBox="0 0 40 40" stroke="black" fill="darkred" fill-opacity="0.6" stroke-width="0.05">
-    <rect x="0" y="0" width="23" height="8" rx="0.5"   />
-    <rect x="20" y="0" width="23" height="7" rx="0.5"  />
-    <rect x="0" y="6" width="20" height="10" rx="0.5"  />
-    <rect x="20" y="5" width="20" height="5" rx="0.5"  />
-    <rect x="0" y="14" width="20" height="4" rx="0.5"  />
-    <rect x="20" y="8" width="15" height="13" rx="0.5"   />
-    <rect x="0" y="16" width="15" height="13" rx="0.5"   />
-    <rect x="20" y="19" width="15" height="10" rx="0.5"  />
-    <rect x="0" y="27" width="15" height="10" rx="0.5"   />
-    <rect x="20" y="27" width="12" height="10" rx="0.5"  />
-    <rect x="0" y="37" width="10" height="3" rx="0.5"  />
-    <rect x="20" y="35" width="7" height="5" rx="0.5"  />
-    <use xlink:href="#selected"  />
+    <rect x="0" y="0" width="23" height="8" rx="0.5"/>
+    <rect x="20" y="0" width="23" height="7" rx="0.5"/>
+    <rect x="0" y="6" width="20" height="10" rx="0.5"/>
+    <rect x="20" y="5" width="20" height="5" rx="0.5"/>
+    <rect x="0" y="14" width="20" height="4" rx="0.5"/>
+    <rect x="20" y="8" width="15" height="13" rx="0.5"/>
+    <rect x="0" y="16" width="15" height="13" rx="0.5"/>
+    <rect x="20" y="19" width="15" height="10" rx="0.5"/>
+    <rect x="0" y="27" width="15" height="10" rx="0.5"/>
+    <rect x="20" y="27" width="12" height="10" rx="0.5"/>
+    <rect x="0" y="37" width="10" height="3" rx="0.5"/>
+    <rect x="20" y="35" width="7" height="5" rx="0.5"/>
+    <use xlink:href="#selected"/>
   </svg>
+  <div class="controls">
+    <button title="previous piece: shift" class="prev" onclick=prev()>⏮</button>
+    <button class="left" onclick=left()>⬅</button>
+    <button class="up" onclick=up()>⬆</button>
+    <button title="rotate: space" class="rotate" onclick=rotate()>🔁</button>
+    <button class="right" onclick=right()>➡</button>
+    <button class="down" onclick=down()>⬇</button>
+    <button title="next piece: enter" class="next" onclick=next()>⏭</button>
+    <button title="random" class="random" onclick=random()><!--🎲--></button>
+  </div>
   <script src="src/main.js"></script>
 </body>
 </html>
