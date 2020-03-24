@@ -10,7 +10,7 @@ https://barro32.gitlab.io/calibron-12/
 `click` to select a piece
 
 ### TODO
-- mobile support
+- ~~mobile support~~
 - win state
 - ~~rotate outside bounds~~
 - drag and drop
