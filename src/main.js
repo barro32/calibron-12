@@ -1,73 +1,120 @@
-const board = document.querySelector("svg").getAttribute("viewBox")
-const boardWidth = board.split(" ")[2]
-const boardHeight = board.split(" ")[3]
-const rects = document.querySelectorAll("rect")
+const board = document.querySelector('svg').getAttribute('viewBox')
+const BOARD_WIDTH = board.split(' ')[2]
+const BOARD_HEIGHT = board.split(' ')[3]
+const rects = document.querySelectorAll('rect')
 let selected
 let index = 0
 selectRect(rects[index])
 
-document.addEventListener("keydown", handleKeypress)
-rects.forEach(r => r.addEventListener("click", () => selectRect(r)))
+document.addEventListener('keydown', handleKeypress)
+document.addEventListener('touchstart', handleTouchStart)   
+document.addEventListener('touchmove', handleTouchMove)
+rects.forEach(r => r.addEventListener('click', () => selectRect(r)))
 
 function selectRect(rect) {
   rects.forEach(r => {
-    r.id = ""
-    r.style.fill = ""
+    r.id = ''
+    r.style.fill = ''
   })
   selected = rect
-  selected.id = "selected"
-  selected.style.fill = "lightblue"
+  selected.id = 'selected'
+  selected.style.fill = 'lightblue'
+}
+
+const right = () => {
+  const x = Number(selected.getAttribute('x'))
+  const width = Number(selected.getAttribute('width'))
+  if (x + width < BOARD_WIDTH) selected.setAttribute('x', x + 1)
+}
+const left = () => {
+  const x = Number(selected.getAttribute('x'))
+  if (x > 0) selected.setAttribute('x', x - 1)
+}
+const up = () => {
+  const y = Number(selected.getAttribute('y'))
+  if (y > 0) selected.setAttribute('y', y - 1)
+}
+const down = () => {
+  const y = Number(selected.getAttribute('y'))
+  const height = Number(selected.getAttribute('height'))
+  if (y + height < BOARD_HEIGHT) selected.setAttribute('y', y + 1)
+}
+const rotate = () => {
+  const x = Number(selected.getAttribute('x'))
+  const y = Number(selected.getAttribute('y'))
+  const width = Number(selected.getAttribute('width'))
+  const height = Number(selected.getAttribute('height'))
+  selected.setAttribute('width', height)
+  selected.setAttribute('height', width)
+  if (x + height > BOARD_WIDTH) selected.setAttribute('x', BOARD_WIDTH - height)
+  if (y + width > BOARD_HEIGHT) selected.setAttribute('y', BOARD_HEIGHT - width)
+}
+const next = () => {
+  index = index + 1
+  if (index >= rects.length) index = 0
+  selectRect(rects[index])
+}
+const prev = () => {
+  index = index - 1
+  if (index < 0) index = rects.length - 1
+  selectRect(rects[index])
 }
 
 function handleKeypress(e) {
   e.preventDefault()
-  const x = Number(selected.getAttribute("x"))
-  const y = Number(selected.getAttribute("y"))
-  const width = Number(selected.getAttribute("width"))
-  const height = Number(selected.getAttribute("height"))
-
-  const right = () => (x + width < boardWidth) && selected.setAttribute("x", x + 1)
-  const left = () => (y > 0) && selected.setAttribute("y", y - 1)
-  const up = () => (y > 0) && selected.setAttribute("y", y - 1)
-  const down = () => (y + height < boardHeight) && selected.setAttribute("y", y + 1)
-  const rotate = () => {
-    selected.setAttribute("width", height)
-    selected.setAttribute("height", width)
-    if(x + height > boardWidth) selected.setAttribute('x', boardWidth - height)
-    if(y + width > boardHeight) selected.setAttribute('y', boardHeight - width)
-  }
-  const next = () => {
-    index = index + 1
-    if (index >= rects.length) index = 0
-    selectRect(rects[index])
-  }
-  const prev = () => {
-    index = index - 1
-    if (index < 0) index = rects.length - 1
-    selectRect(rects[index])
-  }
-
   switch (e.code) {
-    case "ArrowRight":
+    case 'ArrowRight':
       right()
       break
-    case "ArrowLeft":
+    case 'ArrowLeft':
       left()
       break
-    case "ArrowUp":
+    case 'ArrowUp':
       up()
       break
-    case "ArrowDown":
+    case 'ArrowDown':
       down()
       break
-    case "Space":
+    case 'Space':
       rotate()
       break
-    case "Enter":
+    case 'Enter':
       next()
       break
-    case "ShiftRight" || "ShiftLeft":
+    case 'ShiftRight' || 'ShiftLeft':
       prev()
       break
   }
+}
+
+let xStart
+let yStart
+
+function handleTouchStart(e) {
+  xStart = e.touches[0].clientX                                      
+  yStart = e.touches[0].clientY                                      
+}                                                
+
+function handleTouchMove(e) {
+  const xEnd = e.touches[0].clientX                                    
+  const yEnd = e.touches[0].clientY
+
+  const xDiff = xStart - xEnd
+  const yDiff = yStart - yEnd
+
+  if (Math.abs(xDiff) > Math.abs(yDiff)) {
+    if (xDiff > 0) {
+      right()
+    } else {
+      left()
+    }                       
+  } else {
+    if (yDiff > 0) {
+      up()
+    } else { 
+      down()
+    }                                                                 
+  }
+  xStart = null
+  yStart = null                                             
 }
