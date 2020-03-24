@@ -7,6 +7,15 @@
   <link href="src/styles.css" rel="stylesheet" type="text/css">
 </head>
 <body>
+  <button class="btn-info" onclick=toggleInfo()>ℹ</button>
+  <div class="info js-info" data-visible="true">
+    <h1>Calibron 12</h1>
+    <p>The goal is to get all the red pieces to fit in the container with none overlapping.</p>
+    <p>You can <strong>move</strong> the blue piece with the <span>arrow keys</span> and <strong>rotate</strong> with <span>spacebar</span>.</p>
+    <p>Select the <strong>next</strong> piece with <span>enter</span> and <strong>previous</strong> with <span>shift</span>, or click on one.</p>
+    <p>Good luck!</p>
+    <button class="btn-close" onclick=toggleInfo()>❌</button>
+  </div>
   <svg viewBox="0 0 40 40" stroke="black" fill="darkred" fill-opacity="0.6" stroke-width="0.05">
     <rect x="0" y="0" width="23" height="8" rx="0.5"/>
     <rect x="20" y="0" width="23" height="7" rx="0.5"/>

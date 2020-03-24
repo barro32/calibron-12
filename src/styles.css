@@ -18,6 +18,29 @@ svg {
   box-shadow: 0 0 1vmin black inset, 0 0 0 1vmin #777, 0 0 5vmin black;
   border-radius: 1vmin;
 }
+.info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: lightblue;
+  padding: 1rem;
+  box-shadow: 0 0 5vmin black;
+  display: flex;
+  flex-direction: column;
+}
+.info > p > span {
+  border: 1px solid white;
+  padding: 0.1rem 0.5rem;
+  border-radius: 2px;
+}
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+p {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
 .controls {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -51,12 +74,7 @@ svg {
 .next {
   grid-area: next
 }
-h1 {
-  font-size: 20px;
-}
-button,
-button:focus  ,
-button:active {
+button{
   color: #333;
   background-color: lightblue;
   width: 100%;
@@ -68,9 +86,28 @@ button:active {
   border-radius: 0.5vmin;
   cursor: pointer;
   transition: background-color .3s;
-  box-shadow: 0 0 0.5vmin black, ;
+  box-shadow: 0 0 0.5vmin black;
   font-size: 2rem;
 }
 button:hover {
-  background-color: lightsalmon;
+  background-color: deepskyblue;
+}
+button.btn-info,
+button.btn-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  box-shadow: none;
+  border: 1px solid white;
+}
+button.btn-info:hover,
+button.btn-close:hover {
+  border-color: transparent;
+}
+.btn-close {
+  align-self: flex-end; 
+}
+.btn-info {
+  position: absolute;
+  top: 1vmin;
+  left: 1vmin;
 }

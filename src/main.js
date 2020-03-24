@@ -88,3 +88,14 @@ function prev() {
 function random() {
   console.log(Math.random())
 }
+
+function toggleInfo() {
+  const info = document.querySelector('.js-info')
+  if(info.dataset.visible === 'true') {
+    info.style.display = 'none'
+    info.dataset.visible = 'false'
+  } else {
+    info.style.display = ''
+    info.dataset.visible = 'true'
+  }
+}
