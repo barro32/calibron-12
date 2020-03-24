@@ -12,6 +12,6 @@ https://barro32.gitlab.io/calibron-12/
 ### TODO
 - mobile support
 - win state
-- rotate doesn't go outside bounds
+- ~~rotate outside bounds~~
 - drag and drop
 - 3 black pieces
