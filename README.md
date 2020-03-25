@@ -15,3 +15,4 @@ https://barro32.gitlab.io/calibron-12/
 - ~~rotate outside bounds~~
 - drag and drop
 - 3 black pieces
+- lock pieces in place and don't include in piece cycle
